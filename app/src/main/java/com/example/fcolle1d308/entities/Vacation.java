@@ -10,14 +10,14 @@ public class Vacation {
     @PrimaryKey(autoGenerate = true)
     private int vacationID;
     private String vacationTitle;
-    private String vacationHotel;
+    private String vacationLodging;
     private LocalDate vacationStartDate;
     private LocalDate vacationEndDate;
 
     public Vacation(int vacationID, String vacationTitle, String vacationHotel, LocalDate vacationStartDate, LocalDate vacationEndDate) {
         this.vacationID = vacationID;
         this.vacationTitle = vacationTitle;
-        this.vacationHotel = vacationHotel;
+        this.vacationLodging = vacationLodging;
         this.vacationStartDate = vacationStartDate;
         this.vacationEndDate = vacationEndDate;
     }
@@ -38,12 +38,12 @@ public class Vacation {
         this.vacationTitle = vacationTitle;
     }
 
-    public String getVacationHotel() {
-        return vacationHotel;
+    public String getVacationLodging() {
+        return vacationLodging;
     }
 
-    public void setVacationHotel(String vacationHotel) {
-        this.vacationHotel = vacationHotel;
+    public void setVacationLodging(String vacationLodging) {
+        this.vacationLodging = vacationLodging;
     }
 
     public LocalDate getVacationStartDate() {

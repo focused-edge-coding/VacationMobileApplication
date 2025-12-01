@@ -44,7 +44,7 @@ private Repository repository;
         if(item.getItemId()==R.id.mysample1){
             repository = new Repository(getApplication());
             //Toast.makeText(VacationList.this, "put in sample data", Toast.LENGTH_LONG).show();
-            Vacation vacation = new Vacation( 0, "vacation", "hotel", LocalDate.parse("2025-01-01"), LocalDate.parse("2025-01-01"));
+            Vacation vacation = new Vacation( 0, "vacation", "lodging", LocalDate.parse("2025-01-01"), LocalDate.parse("2025-01-01"));
             repository.insert(vacation);
             Excursion excursion = new Excursion(0, "Excursion1", LocalDate.parse("2025-01-01"), 1);
             repository.insert(excursion);

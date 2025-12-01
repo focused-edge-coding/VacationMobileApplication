@@ -33,6 +33,7 @@ dependencies {
     implementation libs.androidx.appcompat.v171
     implementation libs.material.v1130
     implementation libs.androidx.constraintlayout
+    implementation libs.androidx.recyclerview
     testImplementation libs.junit
     androidTestImplementation libs.androidx.junit
     androidTestImplementation libs.androidx.espresso.core
