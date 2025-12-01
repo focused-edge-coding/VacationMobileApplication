@@ -4,7 +4,6 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 @Entity(tableName = "vacations")
 public class Vacation {
@@ -47,19 +46,19 @@ public class Vacation {
         this.vacationHotel = vacationHotel;
     }
 
-    public Date getVacationStartDate() {
+    public LocalDate getVacationStartDate() {
         return vacationStartDate;
     }
 
-    public void setVacationStartDate(Date vacationStartDate) {
+    public void setVacationStartDate(LocalDate vacationStartDate) {
         this.vacationStartDate = vacationStartDate;
     }
 
-    public Date getVacationEndDate() {
+    public LocalDate getVacationEndDate() {
         return vacationEndDate;
     }
 
-    public void setVacationEndDate(Date vacationEndDate) {
+    public void setVacationEndDate(LocalDate vacationEndDate) {
         this.vacationEndDate = vacationEndDate;
     }
 }

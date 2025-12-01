@@ -40,5 +40,94 @@ public class Repository {
         }
         return mAllVacations;
     }
+    public void insert(Vacation vacation){
+        databaseExecutor.execute(()->{
+            mVacationDAO.insert(vacation);
+        });
+        try {
+            Thread.sleep(1000);
+        }
+        catch (InterruptedException e){
+            e.printStackTrace();
+        }
+    }
+    public void update(Vacation vacation){
+        databaseExecutor.execute(()->{
+            mVacationDAO.insert(vacation);
+        });
+        try {
+            Thread.sleep(1000);
+        }
+        catch (InterruptedException e){
+            e.printStackTrace();
+        }
+    }
+    public void delete(Vacation vacation){
+        databaseExecutor.execute(()->{
+            mVacationDAO.insert(vacation);
+        });
+        try {
+            Thread.sleep(1000);
+        }
+        catch (InterruptedException e){
+            e.printStackTrace();
+        }
+    }
+    public List<Excursion>getmAllExcursions(){
+        databaseExecutor.execute(()->{
+            mAllExcursions=mExcursionDAO.getAllExcursions();
+        });
 
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        return mAllExcursions;
+    }
+    public List<Excursion>getAssociatedExcursions(int vacationID){
+        databaseExecutor.execute(()->{
+            mAllExcursions=mExcursionDAO.getAssociatedExcursions(vacationID);
+        });
+
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        return mAllExcursions;
+    }
+    public void insert(Excursion excursion){
+        databaseExecutor.execute(()->{
+            mExcursionDAO.insert(excursion);
+        });
+        try {
+            Thread.sleep(1000);
+        }
+        catch (InterruptedException e){
+            e.printStackTrace();
+        }
+    }
+    public void update(Excursion excursion){
+        databaseExecutor.execute(()->{
+            mExcursionDAO.insert(excursion);
+        });
+        try {
+            Thread.sleep(1000);
+        }
+        catch (InterruptedException e){
+            e.printStackTrace();
+        }
+    }
+    public void delete(Excursion excursion){
+        databaseExecutor.execute(()->{
+            mExcursionDAO.insert(excursion);
+        });
+        try {
+            Thread.sleep(1000);
+        }
+        catch (InterruptedException e){
+            e.printStackTrace();
+        }
+    }
 }

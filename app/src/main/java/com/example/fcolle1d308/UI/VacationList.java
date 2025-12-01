@@ -10,12 +10,15 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.fcolle1d308.R;
+import com.example.fcolle1d308.database.Repository;
+import com.example.fcolle1d308.entities.Excursion;
 import com.example.fcolle1d308.entities.Vacation;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.time.LocalDate;
 
 public class VacationList extends AppCompatActivity {
+private Repository repository;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,9 +42,12 @@ public class VacationList extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if(item.getItemId()==R.id.mysample1){
+            repository = new Repository(getApplication());
             //Toast.makeText(VacationList.this, "put in sample data", Toast.LENGTH_LONG).show();
             Vacation vacation = new Vacation( 0, "vacation", "hotel", LocalDate.parse("2025-01-01"), LocalDate.parse("2025-01-01"));
-
+            repository.insert(vacation);
+            Excursion excursion = new Excursion(0, "Excursion1", LocalDate.parse("2025-01-01"), 1);
+            repository.insert(excursion);
             return true;
         }
         if(item.getItemId()==android.R.id.home){
