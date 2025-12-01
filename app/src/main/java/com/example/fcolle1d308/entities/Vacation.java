@@ -3,7 +3,7 @@ package com.example.fcolle1d308.entities;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
-import java.time.LocalDate;
+import java.util.Date;
 
 @Entity(tableName = "vacations")
 public class Vacation {
@@ -11,10 +11,10 @@ public class Vacation {
     private int vacationID;
     private String vacationTitle;
     private String vacationLodging;
-    private LocalDate vacationStartDate;
-    private LocalDate vacationEndDate;
+    private String vacationStartDate;
+    private String vacationEndDate;
 
-    public Vacation(int vacationID, String vacationTitle, String vacationHotel, LocalDate vacationStartDate, LocalDate vacationEndDate) {
+    public Vacation(int vacationID, String vacationTitle, String vacationLodging, String vacationStartDate, String vacationEndDate) {
         this.vacationID = vacationID;
         this.vacationTitle = vacationTitle;
         this.vacationLodging = vacationLodging;
@@ -46,19 +46,19 @@ public class Vacation {
         this.vacationLodging = vacationLodging;
     }
 
-    public LocalDate getVacationStartDate() {
+    public String getVacationStartDate() {
         return vacationStartDate;
     }
 
-    public void setVacationStartDate(LocalDate vacationStartDate) {
+    public void setVacationStartDate(String vacationStartDate) {
         this.vacationStartDate = vacationStartDate;
     }
 
-    public LocalDate getVacationEndDate() {
+    public String getVacationEndDate() {
         return vacationEndDate;
     }
 
-    public void setVacationEndDate(LocalDate vacationEndDate) {
+    public void setVacationEndDate(String vacationEndDate) {
         this.vacationEndDate = vacationEndDate;
     }
 }
