@@ -7,6 +7,17 @@
     android:layout_height="match_parent"
     tools:context=".UI.VacationDetails">
 
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/floatingActionButton2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:clickable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:srcCompat="@android:drawable/ic_menu_add" />
+
+
     <ScrollView
         android:id="@+id/scrollView"
         android:layout_width="match_parent"
@@ -16,89 +27,80 @@
 
         <LinearLayout
             android:layout_width="match_parent"
+            android:layout_margin="15dp"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="50dp"
-                android:padding="10dp"
-                android:text="Title: "></TextView>
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Vacation Title: "
+                    android:textSize="20sp"></TextView>
             <EditText
                 android:id="@+id/editVTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="50dp"
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"
                 android:hint="Vacation 1"></EditText>
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:orientation="horizontal">
+
                 <TextView
                     android:layout_width="wrap_content"
-                    android:layout_height="50dp"
-                    android:padding="10dp"
-                    android:text="Lodging: "></TextView>
+                    android:layout_height="wrap_content"
+                    android:text="Lodging: "
+                    android:textSize="20sp"></TextView>
                 <EditText
                     android:id="@+id/editVLodging"
-                    android:layout_width="wrap_content"
-                    android:layout_height="50dp"
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content"
                     android:hint="Hotel name"></EditText>
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:orientation="horizontal">
+
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="50dp"
-                    android:padding="10dp"
+                    android:layout_margin="2dp"
+                    android:layout_width="200dp"
+                    android:layout_height="match_parent"
                     android:text="Start date: "></TextView>
-                <EditText
+                <TextView
                     android:id="@+id/editVStartDate"
-                    android:layout_width="wrap_content"
-                    android:layout_height="50dp"
-                    android:hint="Start date"></EditText>
+                    android:layout_width="200dp"
+                    android:layout_height="match_parent"
+                    android:inputType="none"></TextView>
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:orientation="horizontal">
+
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="50dp"
-                    android:padding="10dp"
+                    android:layout_margin="2dp"
+                    android:layout_width="200dp"
+                    android:layout_height="match_parent"
                     android:text="End date: "></TextView>
-
-                <EditText
+                <TextView
                     android:id="@+id/editVEndDate"
-                    android:layout_width="wrap_content"
-                    android:layout_height="50dp"
-                    android:hint="End date"></EditText>
-
+                    android:layout_width="200dp"
+                    android:layout_height="match_parent"
+                    android:inputType="none"></TextView>
             </LinearLayout>
 
         </LinearLayout>
     </ScrollView>
-            
-            <com.google.android.material.floatingactionbutton.FloatingActionButton
-                android:id="@+id/floatingActionButton2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginRight="28dp"
-                android:layout_marginBottom="32dp"
-                android:clickable="true"
-                android:soundEffectsEnabled="false"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintRight_toRightOf="parent"
-                app:srcCompat="@android:drawable/ic_menu_add" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/excursionRecyclerView"

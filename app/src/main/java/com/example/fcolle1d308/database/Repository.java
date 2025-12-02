@@ -28,7 +28,7 @@ public class Repository {
         mVacationDAO=db.vacationDAO();
     }
 
-    public List<Vacation>getmAllVacations(){
+    public List<Vacation>getAllVacations(){
         databaseExecutor.execute(()->{
             mAllVacations=mVacationDAO.getAllVacations();
         });
@@ -53,7 +53,7 @@ public class Repository {
     }
     public void update(Vacation vacation){
         databaseExecutor.execute(()->{
-            mVacationDAO.insert(vacation);
+            mVacationDAO.update(vacation);
         });
         try {
             Thread.sleep(1000);
@@ -64,7 +64,7 @@ public class Repository {
     }
     public void delete(Vacation vacation){
         databaseExecutor.execute(()->{
-            mVacationDAO.insert(vacation);
+            mVacationDAO.delete(vacation);
         });
         try {
             Thread.sleep(1000);
@@ -73,7 +73,7 @@ public class Repository {
             e.printStackTrace();
         }
     }
-    public List<Excursion>getmAllExcursions(){
+    public List<Excursion>getAllExcursions(){
         databaseExecutor.execute(()->{
             mAllExcursions=mExcursionDAO.getAllExcursions();
         });
@@ -85,7 +85,7 @@ public class Repository {
         }
         return mAllExcursions;
     }
-    public List<Excursion>getAssociatedExcursions(int vacationID){
+  /*  public List<Excursion>getAssociatedExcursions(int vacationID){
         databaseExecutor.execute(()->{
             mAllExcursions=mExcursionDAO.getAssociatedExcursions(vacationID);
         });
@@ -96,7 +96,7 @@ public class Repository {
             e.printStackTrace();
         }
         return mAllExcursions;
-    }
+    } */
     public void insert(Excursion excursion){
         databaseExecutor.execute(()->{
             mExcursionDAO.insert(excursion);
@@ -110,7 +110,7 @@ public class Repository {
     }
     public void update(Excursion excursion){
         databaseExecutor.execute(()->{
-            mExcursionDAO.insert(excursion);
+            mExcursionDAO.update(excursion);
         });
         try {
             Thread.sleep(1000);
@@ -121,7 +121,7 @@ public class Repository {
     }
     public void delete(Excursion excursion){
         databaseExecutor.execute(()->{
-            mExcursionDAO.insert(excursion);
+            mExcursionDAO.delete(excursion);
         });
         try {
             Thread.sleep(1000);

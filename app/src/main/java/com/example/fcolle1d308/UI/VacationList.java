@@ -35,9 +35,9 @@ private Repository repository;
                 startActivity(intent);
             }
         });
-        RecyclerView recyclerView=findViewById(R.id.recyclerView);
         repository=new Repository(getApplication());
-        List<Vacation> allVacations=repository.getmAllVacations();
+        List<Vacation> allVacations=repository.getAllVacations();
+        RecyclerView recyclerView=findViewById(R.id.recyclerView);
         final VacationAdapter vacationAdapter=new VacationAdapter(this);
         recyclerView.setAdapter(vacationAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -51,11 +51,11 @@ private Repository repository;
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if(item.getItemId()==R.id.mysample1){
-            repository = new Repository(getApplication());
+            Repository repository = new Repository(getApplication());
             //Toast.makeText(VacationList.this, "put in sample data", Toast.LENGTH_LONG).show();
             Vacation vacation = new Vacation( 0, "vacation", "lodging", "2025-01-01", "2025-01-01");
             repository.insert(vacation);
-            List<Vacation> allVacations = repository.getmAllVacations();
+            List<Vacation> allVacations = repository.getAllVacations();
             RecyclerView recyclerView = findViewById(R.id.recyclerView);
             final VacationAdapter vacationAdapter = new VacationAdapter(this);
             recyclerView.setAdapter(vacationAdapter);
@@ -68,5 +68,15 @@ private Repository repository;
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+    @Override
+    protected void onResume(){
+        super.onResume();
+        List<Vacation> allVacations = repository.getAllVacations();
+        RecyclerView recyclerView = findViewById(R.id.recyclerView);
+        final VacationAdapter vacationAdapter = new VacationAdapter(this);
+        recyclerView.setAdapter(vacationAdapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        vacationAdapter.setVacations(allVacations);
     }
 }

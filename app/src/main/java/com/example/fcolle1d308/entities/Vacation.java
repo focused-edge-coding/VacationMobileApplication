@@ -14,12 +14,11 @@ public class Vacation {
     private String vacationStartDate;
     private String vacationEndDate;
 
-    public Vacation(int vacationID, String vacationTitle, String vacationLodging, String vacationStartDate, String vacationEndDate) {
+    public Vacation(int vacationID, String vacationTitle, String vacationLodging) {
         this.vacationID = vacationID;
         this.vacationTitle = vacationTitle;
         this.vacationLodging = vacationLodging;
-        this.vacationStartDate = vacationStartDate;
-        this.vacationEndDate = vacationEndDate;
+
     }
 
     public int getVacationID() {
@@ -46,19 +45,4 @@ public class Vacation {
         this.vacationLodging = vacationLodging;
     }
 
-    public String getVacationStartDate() {
-        return vacationStartDate;
-    }
-
-    public void setVacationStartDate(String vacationStartDate) {
-        this.vacationStartDate = vacationStartDate;
-    }
-
-    public String getVacationEndDate() {
-        return vacationEndDate;
-    }
-
-    public void setVacationEndDate(String vacationEndDate) {
-        this.vacationEndDate = vacationEndDate;
-    }
 }

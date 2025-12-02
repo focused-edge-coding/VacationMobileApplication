@@ -10,13 +10,12 @@ public class Excursion {
     @PrimaryKey(autoGenerate = true)
     private int excursionID;
     private String excursionTitle;
-    private String excursionDate;
+
     private int vacationID;
 
-    public Excursion(int excursionID, String excursionTitle, String excursionDate, int vacationID) {
+    public Excursion(int excursionID, String excursionTitle, int vacationID) {
         this.excursionID = excursionID;
         this.excursionTitle = excursionTitle;
-        this.excursionDate = excursionDate;
         this.vacationID = vacationID;
     }
 
@@ -34,14 +33,6 @@ public class Excursion {
 
     public void setExcursionTitle(String excursionTitle) {
         this.excursionTitle = excursionTitle;
-    }
-
-    public String getExcursionDate() {
-        return excursionDate;
-    }
-
-    public void setExcursionDate(String excursionDate) {
-        this.excursionDate = excursionDate;
     }
 
     public int getVacationID() {
