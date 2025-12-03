@@ -79,7 +79,10 @@
                     android:id="@+id/editVStartDate"
                     android:layout_width="200dp"
                     android:layout_height="match_parent"
-                    android:inputType="none"></TextView>
+                    android:inputType="none"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:hint="mm/dd/yyyy"></TextView>
             </LinearLayout>
 
             <LinearLayout
@@ -96,7 +99,10 @@
                     android:id="@+id/editVEndDate"
                     android:layout_width="200dp"
                     android:layout_height="match_parent"
-                    android:inputType="none"></TextView>
+                    android:inputType="none"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:hint="mm/dd/yyyy"></TextView>
             </LinearLayout>
 
         </LinearLayout>

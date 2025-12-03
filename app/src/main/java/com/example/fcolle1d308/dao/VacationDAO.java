@@ -13,7 +13,10 @@ import java.util.List;
 
 @Dao
 public interface VacationDAO {
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    @Query("SELECT * FROM VACATIONS")
+    List<Vacation> getAllVacations();
+    /*@Insert(onConflict = OnConflictStrategy.IGNORE)*/
+    @Insert
     void insert(Vacation vacation);
 
     @Update
@@ -21,8 +24,5 @@ public interface VacationDAO {
 
     @Delete
     void delete(Vacation vacation);
-
-    @Query("SELECT * FROM VACATIONS ORDER BY vacationID ASC")
-    List<Vacation> getAllVacations();
 
 }

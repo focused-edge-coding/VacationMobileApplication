@@ -7,6 +7,7 @@ import com.example.fcolle1d308.dao.VacationDAO;
 import com.example.fcolle1d308.entities.Excursion;
 import com.example.fcolle1d308.entities.Vacation;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -14,9 +15,6 @@ import java.util.concurrent.Executors;
 public class Repository {
     private ExcursionDAO mExcursionDAO;
     private VacationDAO mVacationDAO;
-
-    private List<Vacation> mAllVacations;
-    private List<Excursion> mAllExcursions;
 
     private static int NUMBER_OF_THREADS=4;
     static final ExecutorService databaseExecutor= Executors.newFixedThreadPool(NUMBER_OF_THREADS);
@@ -29,7 +27,7 @@ public class Repository {
     }
 
     public List<Vacation>getAllVacations(){
-        databaseExecutor.execute(()->{
+       /* databaseExecutor.execute(()->{
             mAllVacations=mVacationDAO.getAllVacations();
         });
 
@@ -38,43 +36,39 @@ public class Repository {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        return mAllVacations;
+        return mAllVacations; */
+        try {
+            return databaseExecutor.submit(() -> mVacationDAO.getAllVacations()).get();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
     }
     public void insert(Vacation vacation){
         databaseExecutor.execute(()->{
             mVacationDAO.insert(vacation);
         });
-        try {
-            Thread.sleep(1000);
-        }
-        catch (InterruptedException e){
-            e.printStackTrace();
-        }
+
     }
     public void update(Vacation vacation){
-        databaseExecutor.execute(()->{
-            mVacationDAO.update(vacation);
-        });
-        try {
-            Thread.sleep(1000);
-        }
-        catch (InterruptedException e){
-            e.printStackTrace();
-        }
+        databaseExecutor.execute(()->
+            mVacationDAO.update(vacation));
     }
     public void delete(Vacation vacation){
         databaseExecutor.execute(()->{
             mVacationDAO.delete(vacation);
         });
+    }
+    public List<Excursion>getAllExcursions() {
         try {
-            Thread.sleep(1000);
-        }
-        catch (InterruptedException e){
+            return databaseExecutor.submit(() -> mExcursionDAO.getAllExcursions()).get();
+        } catch (Exception e) {
             e.printStackTrace();
+            return new ArrayList<>();
         }
     }
-    public List<Excursion>getAllExcursions(){
-        databaseExecutor.execute(()->{
+
+      /*  databaseExecutor.execute(()->{
             mAllExcursions=mExcursionDAO.getAllExcursions();
         });
 
@@ -85,7 +79,7 @@ public class Repository {
         }
         return mAllExcursions;
     }
-  /*  public List<Excursion>getAssociatedExcursions(int vacationID){
+   public List<Excursion>getAssociatedExcursions(int vacationID){
         databaseExecutor.execute(()->{
             mAllExcursions=mExcursionDAO.getAssociatedExcursions(vacationID);
         });
@@ -101,33 +95,15 @@ public class Repository {
         databaseExecutor.execute(()->{
             mExcursionDAO.insert(excursion);
         });
-        try {
-            Thread.sleep(1000);
-        }
-        catch (InterruptedException e){
-            e.printStackTrace();
-        }
     }
     public void update(Excursion excursion){
         databaseExecutor.execute(()->{
             mExcursionDAO.update(excursion);
         });
-        try {
-            Thread.sleep(1000);
-        }
-        catch (InterruptedException e){
-            e.printStackTrace();
-        }
     }
     public void delete(Excursion excursion){
         databaseExecutor.execute(()->{
             mExcursionDAO.delete(excursion);
         });
-        try {
-            Thread.sleep(1000);
-        }
-        catch (InterruptedException e){
-            e.printStackTrace();
-        }
     }
 }

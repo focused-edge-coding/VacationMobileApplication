@@ -23,18 +23,15 @@ public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.Vacati
         public VacationViewHolder(@NonNull View itemView) {
             super(itemView);
             vacationItemView = itemView.findViewById(R.id.textView2);
-            itemView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
+            itemView.setOnClickListener(view -> {
                     int position = getBindingAdapterPosition();
+                    if(position == RecyclerView.NO_POSITION) return;
                     final Vacation current = mVacations.get(position);
                     Intent intent = new Intent(context, VacationDetails.class);
                     intent.putExtra("id", current.getVacationID());
-                    intent.putExtra("name", current.getVacationTitle());
-                    intent.putExtra("lodging", current.getVacationLodging());
-                    intent.putExtra("startDate", current.getVacationStartDate());
-                    intent.putExtra("endDate", current.getVacationEndDate());
-                }
+                    intent.putExtra("title", current.getVacationTitle());
+                    intent.putExtra("Lodging", current.getVacationLodging());
+                    context.startActivity(intent);
             });
         }
     }
@@ -74,7 +71,7 @@ public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.Vacati
 
     @Override
     public int getItemCount() {
-            return mVacations.size();
+            return (mVacations == null) ? 0 : mVacations.size();
     }
 
 }

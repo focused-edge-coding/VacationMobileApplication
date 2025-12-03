@@ -34,6 +34,7 @@ import java.util.Calendar;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.Objects;
 
 public class ExcursionDetails extends AppCompatActivity {
 
@@ -54,11 +55,12 @@ public class ExcursionDetails extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_excursion_details);
+        editETitle = findViewById(R.id.excursionTitle);
         repository = new Repository(getApplication());
         excursionTitle = getIntent().getStringExtra("title");
+        editETitle.setText(excursionTitle);
         excursionID = getIntent().getIntExtra("excursionID", -1);
         vacationID = getIntent().getIntExtra("vacaID", -1);
-        editETitle.setText(excursionID);
         editEDate = findViewById(R.id.excursionDate);
         String myFormat = "MM/dd/yyyy";
         SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
@@ -90,7 +92,7 @@ public class ExcursionDetails extends AppCompatActivity {
                 Date date;
                 String info = editEDate.getText().toString();
                 try {
-                    myCalendarStart.setTime(sdf.parse(info));
+                    myCalendarStart.setTime(Objects.requireNonNull(sdf.parse(info)));
                 } catch (ParseException parseException) {
                     parseException.printStackTrace();
                 }
@@ -101,7 +103,7 @@ public class ExcursionDetails extends AppCompatActivity {
         });
     }
     private void updateLabelStart() {
-        String myFormat = "mm/dd/yyyy";
+        String myFormat = "MM/dd/yyyy";
         SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
         editEDate.setText(sdf.format(myCalendarStart.getTime()));
     }
@@ -141,7 +143,7 @@ public class ExcursionDetails extends AppCompatActivity {
         }
         if(item.getItemId()== R.id.notify) {
             String dateFromScreen = editEDate.getText().toString();
-            String myFormat = "mm/dd/yyyy";
+            String myFormat = "MM/dd/yyyy";
             SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
             Date myDate = null;
             try {

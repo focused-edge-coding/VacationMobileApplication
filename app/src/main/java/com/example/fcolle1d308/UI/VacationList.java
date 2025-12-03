@@ -2,6 +2,7 @@ package com.example.fcolle1d308.UI;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -22,26 +23,23 @@ import java.util.List;
 
 public class VacationList extends AppCompatActivity {
 private Repository repository;
+private VacationAdapter vacationAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vacation_list);
         FloatingActionButton fab = findViewById(R.id.floatingActionButton);
-        fab.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
+        fab.setOnClickListener(v -> {
                 Intent intent = new Intent(VacationList.this, VacationDetails.class);
                 startActivity(intent);
-            }
-        });
+            });
         repository=new Repository(getApplication());
-        List<Vacation> allVacations=repository.getAllVacations();
         RecyclerView recyclerView=findViewById(R.id.recyclerView);
-        final VacationAdapter vacationAdapter=new VacationAdapter(this);
+        vacationAdapter = new VacationAdapter(this);
         recyclerView.setAdapter(vacationAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        vacationAdapter.setVacations(allVacations);
+        loadVacations();
     }
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -53,7 +51,7 @@ private Repository repository;
         if(item.getItemId()==R.id.mysample1){
             Repository repository = new Repository(getApplication());
             //Toast.makeText(VacationList.this, "put in sample data", Toast.LENGTH_LONG).show();
-            Vacation vacation = new Vacation( 0, "vacation", "lodging", "2025-01-01", "2025-01-01");
+            Vacation vacation = new Vacation( "Vacation", "vacation");
             repository.insert(vacation);
             List<Vacation> allVacations = repository.getAllVacations();
             RecyclerView recyclerView = findViewById(R.id.recyclerView);
@@ -72,11 +70,11 @@ private Repository repository;
     @Override
     protected void onResume(){
         super.onResume();
-        List<Vacation> allVacations = repository.getAllVacations();
-        RecyclerView recyclerView = findViewById(R.id.recyclerView);
-        final VacationAdapter vacationAdapter = new VacationAdapter(this);
-        recyclerView.setAdapter(vacationAdapter);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        vacationAdapter.setVacations(allVacations);
+        loadVacations();
+    }
+
+    private void loadVacations(){
+    List<Vacation> allVacations = repository.getAllVacations();
+    vacationAdapter.setVacations(allVacations);
     }
 }

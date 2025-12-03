@@ -1,11 +1,13 @@
 package com.example.fcolle1d308.UI;
 
+import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -22,8 +24,13 @@ import com.example.fcolle1d308.entities.Excursion;
 import com.example.fcolle1d308.entities.Vacation;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public class VacationDetails extends AppCompatActivity {
     int vacationID;
@@ -34,6 +41,12 @@ public class VacationDetails extends AppCompatActivity {
     Repository repository;
     Vacation currentVacation;
     int numExcursions;
+    TextView editVStartDate;
+    TextView editVEndDate;
+    final Calendar startCal = Calendar.getInstance();
+    final Calendar endCal = Calendar.getInstance();
+    DatePickerDialog.OnDateSetListener startListener;
+    DatePickerDialog.OnDateSetListener endListener;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +61,10 @@ public class VacationDetails extends AppCompatActivity {
         vacationLodging = getIntent().getStringExtra("Lodging");
         editVTitle=findViewById(R.id.editVTitle);
         editVLodging=findViewById(R.id.editVLodging);
+        editVStartDate=findViewById(R.id.editVStartDate);
+        editVEndDate=findViewById(R.id.editVEndDate);
+        editVStartDate.setClickable(true);
+        editVEndDate.setClickable(true);
         editVTitle.setText(vacationTitle);
         editVLodging.setText(vacationLodging);
         vacationID = getIntent().getIntExtra("id", -1);
@@ -71,8 +88,44 @@ public class VacationDetails extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        String dateFormat = "MM/dd/yyyy";
+        SimpleDateFormat sdf = new SimpleDateFormat(dateFormat, Locale.US);
+
+        startListener = (view, yr, mon, day) -> {
+            startCal.set(Calendar.YEAR, yr);
+            startCal.set(Calendar.MONTH, mon);
+            startCal.set(Calendar.DAY_OF_MONTH, day);
+            editVStartDate.setText(sdf.format(startCal.getTime()));
+
+            if(endVHasDate() && endCal.before(startCal)) {
+                endCal.setTime(startCal.getTime());
+                editVEndDate.setText(sdf.format(endCal.getTime()));
+            }
+            };
+        endListener = (view, yr, mon, day) -> {
+            endCal.set(Calendar.YEAR, yr);
+            endCal.set(Calendar.MONTH, mon);
+            endCal.set(Calendar.DAY_OF_MONTH, day);
+
+            if(endCal.before(startCal)){
+                Toast.makeText(this, "End date can not be before start date", Toast.LENGTH_LONG).show();
+            } else {
+                editVEndDate.setText(sdf.format(endCal.getTime()));
+            }
+        };
+
+        editVStartDate.setOnClickListener(v -> {
+            new DatePickerDialog(VacationDetails.this, startListener, startCal.get(Calendar.YEAR), startCal.get(Calendar.MONTH), startCal.get(Calendar.DAY_OF_MONTH)).show();
+        });
+        editVEndDate.setOnClickListener(v -> {
+            new DatePickerDialog(VacationDetails.this, endListener, endCal.get(Calendar.YEAR), endCal.get(Calendar.MONTH), endCal.get(Calendar.DAY_OF_MONTH)).show();
+    });
     }
 
+    public boolean endVHasDate(){
+        return editVEndDate.getText() != null && !editVEndDate.getText().toString().isEmpty();
+    }
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_vacation_details, menu);
         return true;
@@ -85,18 +138,33 @@ public class VacationDetails extends AppCompatActivity {
         }
         if(item.getItemId()== R.id.vacationsave){
             Vacation vacation;
+            if(editVTitle.getText().toString().trim().isEmpty()){
+                Toast.makeText(this, "Vacation Title is required", Toast.LENGTH_LONG).show();
+                return true;
+            }
+            String startString=editVStartDate.getText().toString();
+            String endString=editVEndDate.getText().toString();
+            String dateFormat = "MM/dd/yyyy";
+            SimpleDateFormat sdf = new SimpleDateFormat(dateFormat, Locale.US);
+
+            try {
+                Date startDate = sdf.parse(startString);
+                Date endDate = sdf.parse(endString);
+                if(startDate == null || endDate == null || endDate.before(startDate)){
+                    Toast.makeText(this, "End date must be on or after start date", Toast.LENGTH_LONG).show();
+                    return true;
+                }
+                } catch (ParseException e){
+                    Toast.makeText(this, "Invalid dates. Please try again.", Toast.LENGTH_LONG).show();
+                    return true;
+            }
             if(vacationID == -1) {
-                if (repository.getAllVacations().isEmpty()) vacationID = 1;
-                else
-                    vacationID = repository.getAllVacations().get(repository.getAllVacations().size() - 1).getVacationID() + 1;
-                vacation = new Vacation(vacationID, editVTitle.getText().toString(), editVLodging.getText().toString());
+                vacation = new Vacation(editVTitle.getText().toString(), editVLodging.getText().toString());
                 repository.insert(vacation);
             } else {
-                try{
-                    vacation=new Vacation(vacationID, editVTitle.getText().toString(), editVLodging.getText().toString());
-                    repository.update(vacation);
-                }
-                catch (Exception exception) {}
+                vacation = new Vacation(editVTitle.getText().toString(), editVLodging.getText().toString());
+                vacation.setVacationID(vacationID);
+                repository.update(vacation);
             }
             return true;
         }

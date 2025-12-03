@@ -22,7 +22,6 @@ public abstract class VacationDatabaseBuilder extends RoomDatabase {
             synchronized (VacationDatabaseBuilder.class){
                 if (INSTANCE==null){
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),VacationDatabaseBuilder.class, "myVacationDatabase.db")
-                            .fallbackToDestructiveMigration()
                             .build();
                 }
             }

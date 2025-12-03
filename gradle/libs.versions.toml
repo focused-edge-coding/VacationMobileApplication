@@ -11,8 +11,9 @@ material = "1.10.0"
 activity = "1.8.0"
 constraintlayout = "2.2.1"
 materialVersion = "1.13.0"
-roomRuntime = "2.8.2"
+roomRuntime = "2.8.4"
 recyclerview = "1.4.0"
+roomTestingAndroid = "2.8.4"
 
 [libraries]
 androidx-appcompat-v171 = { module = "androidx.appcompat:appcompat", version.ref = "appcompatVersion" }
@@ -30,6 +31,8 @@ androidx-activity = { group = "androidx.activity", name = "activity", version.re
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 material-v1130 = { module = "com.google.android.material:material", version.ref = "materialVersion" }
 androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
+androidx-room-testing-android = { group = "androidx.room", name = "room-testing-android", version.ref = "roomTestingAndroid" }
+x-x-x = { module = "androidx.room.room-runtime:2.5.1" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

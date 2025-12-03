@@ -10,6 +10,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.fcolle1d308.R;
 
 public class MainActivity extends AppCompatActivity {
+    public static int numAlert;
     @Override
     protected  void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

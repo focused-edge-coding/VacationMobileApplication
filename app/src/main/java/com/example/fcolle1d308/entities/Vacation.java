@@ -11,11 +11,8 @@ public class Vacation {
     private int vacationID;
     private String vacationTitle;
     private String vacationLodging;
-    private String vacationStartDate;
-    private String vacationEndDate;
 
-    public Vacation(int vacationID, String vacationTitle, String vacationLodging) {
-        this.vacationID = vacationID;
+    public Vacation(String vacationTitle, String vacationLodging) {
         this.vacationTitle = vacationTitle;
         this.vacationLodging = vacationLodging;
 
