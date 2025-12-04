@@ -18,48 +18,45 @@ import java.util.List;
 
 public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.ExcursionViewHolder> {
 
-    private List<Excursion> mExcursions;
-    private final Context context;
-    private final LayoutInflater mInflater;
-
-    class ExcursionViewHolder extends RecyclerView.ViewHolder {
+    public class ExcursionViewHolder extends RecyclerView.ViewHolder {
 
         private final TextView excursionItemView;
         private final TextView excursionItemView2;
-        private ExcursionViewHolder(View itemView) {
+        public ExcursionViewHolder(View itemView) {
             super(itemView);
             excursionItemView = itemView.findViewById(R.id.textView3);
             excursionItemView2 = itemView.findViewById(R.id.textView4);
-            itemView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
+            itemView.setOnClickListener(view -> {
                     int position = getBindingAdapterPosition();
-                    final Excursion current = mExcursions.get(position);
-                    Intent intent = new Intent(context, ExcursionDetails.class);
+                    if(position == RecyclerView.NO_POSITION) return;
+                    final Excursion current = eExcursions.get(position);
+                    Intent intent = new Intent(eContext, ExcursionDetails.class);
                     intent.putExtra("id", current.getExcursionID());
                     intent.putExtra("title", current.getExcursionTitle());
                     intent.putExtra("vacationID", current.getVacationID());
-                    context.startActivity(intent);
-                }
+                    eContext.startActivity(intent);
             });
         }
     }
+    private List<Excursion> eExcursions;
+    private final Context eContext;
+    private final LayoutInflater eInflater;
 
-    public ExcursionAdapter(Context context){
-        mInflater= LayoutInflater.from(context);
-        this.context=context;
+    public ExcursionAdapter(Context eContext){
+        eInflater= LayoutInflater.from(eContext);
+        this.eContext=eContext;
     }
     @NonNull
     @Override
     public ExcursionViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View itemView=mInflater.inflate(R.layout.exursion_list_item,parent,false);
+        View itemView=eInflater.inflate(R.layout.exursion_list_item,parent,false);
         return new ExcursionViewHolder(itemView);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ExcursionViewHolder holder, int position) {
-        if(mExcursions!=null){
-            Excursion current=mExcursions.get(position);
+        if(eExcursions!=null){
+            Excursion current=eExcursions.get(position);
             String excursionTitle= current.getExcursionTitle();
             int vacationID= current.getVacationID();
             holder.excursionItemView.setText(excursionTitle);
@@ -72,18 +69,13 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
     }
 
     public void setExcursions(List<Excursion> excursions){
-        mExcursions=excursions;
+        eExcursions=excursions;
         notifyDataSetChanged();
     }
 
     @Override
     public int getItemCount(){
-        if(mExcursions!=null){
-            return mExcursions.size();
-        }
-        else{
-            return 0;
-        }
+        return (eExcursions == null) ? 0 : eExcursions.size();
     }
 
 }

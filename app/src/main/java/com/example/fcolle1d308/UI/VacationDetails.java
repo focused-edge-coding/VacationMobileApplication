@@ -36,6 +36,9 @@ public class VacationDetails extends AppCompatActivity {
     int vacationID;
     String vacationTitle;
     String vacationLodging;
+
+    String vStartStr;
+    String vEndStr;
     EditText editVTitle;
     EditText editVLodging;
     Repository repository;
@@ -57,12 +60,17 @@ public class VacationDetails extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        vacationID = getIntent().getIntExtra("id", -1);
         vacationTitle = getIntent().getStringExtra("title");
         vacationLodging = getIntent().getStringExtra("Lodging");
+        vStartStr = getIntent().getStringExtra("startDate");
+        vEndStr = getIntent().getStringExtra("endDate");
         editVTitle=findViewById(R.id.editVTitle);
         editVLodging=findViewById(R.id.editVLodging);
-        editVStartDate=findViewById(R.id.editVStartDate);
-        editVEndDate=findViewById(R.id.editVEndDate);
+        editVStartDate = findViewById(R.id.editVStartDate);
+        editVEndDate = findViewById(R.id.editVEndDate);
+        if (vStartStr != null) editVStartDate.setText(vStartStr);
+        if (vEndStr != null) editVEndDate.setText(vEndStr);
         editVStartDate.setClickable(true);
         editVEndDate.setClickable(true);
         editVTitle.setText(vacationTitle);
@@ -137,13 +145,17 @@ public class VacationDetails extends AppCompatActivity {
             return true;
         }
         if(item.getItemId()== R.id.vacationsave){
+            String title = editVTitle.getText().toString();
+            String lodging = editVLodging.getText().toString();
+            String startString=editVStartDate.getText().toString();
+            String endString=editVEndDate.getText().toString();
+
             Vacation vacation;
             if(editVTitle.getText().toString().trim().isEmpty()){
                 Toast.makeText(this, "Vacation Title is required", Toast.LENGTH_LONG).show();
                 return true;
             }
-            String startString=editVStartDate.getText().toString();
-            String endString=editVEndDate.getText().toString();
+
             String dateFormat = "MM/dd/yyyy";
             SimpleDateFormat sdf = new SimpleDateFormat(dateFormat, Locale.US);
 
@@ -159,10 +171,10 @@ public class VacationDetails extends AppCompatActivity {
                     return true;
             }
             if(vacationID == -1) {
-                vacation = new Vacation(editVTitle.getText().toString(), editVLodging.getText().toString());
+                vacation = new Vacation(title, lodging, startString, endString);
                 repository.insert(vacation);
             } else {
-                vacation = new Vacation(editVTitle.getText().toString(), editVLodging.getText().toString());
+                vacation = new Vacation(title, lodging, startString, endString);
                 vacation.setVacationID(vacationID);
                 repository.update(vacation);
             }
@@ -194,6 +206,7 @@ public class VacationDetails extends AppCompatActivity {
     protected void onResume(){
         super.onResume();
         RecyclerView recyclerView = findViewById(R.id.excursionRecyclerView);
+        repository = new Repository(getApplication());
         final ExcursionAdapter excursionAdapter = new ExcursionAdapter(this);
         recyclerView.setAdapter(excursionAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));

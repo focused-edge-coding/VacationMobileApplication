@@ -49,16 +49,9 @@ private VacationAdapter vacationAdapter;
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if(item.getItemId()==R.id.mysample1){
-            Repository repository = new Repository(getApplication());
-            //Toast.makeText(VacationList.this, "put in sample data", Toast.LENGTH_LONG).show();
-            Vacation vacation = new Vacation( "Vacation", "vacation");
-            repository.insert(vacation);
-            List<Vacation> allVacations = repository.getAllVacations();
-            RecyclerView recyclerView = findViewById(R.id.recyclerView);
-            final VacationAdapter vacationAdapter = new VacationAdapter(this);
-            recyclerView.setAdapter(vacationAdapter);
-            recyclerView.setLayoutManager(new LinearLayoutManager(this));
-            vacationAdapter.setVacations(allVacations);
+            Intent intent = new Intent(VacationList.this, VacationDetails.class);
+
+            startActivity(intent);
             return true;
         }
         if(item.getItemId()==android.R.id.home){

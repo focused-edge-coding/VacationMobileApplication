@@ -18,8 +18,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            tools:layout_editor_absoluteX="-64dp"
-            tools:layout_editor_absoluteY="46dp">
+            android:layout_margin="15dp"
+            >
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -27,15 +27,14 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_margin="2dp"
-                    android:layout_width="200dp"
-                    android:layout_height="match_parent"
-                    android:text="Title: "></TextView>
-
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Excursion Title: "
+                    android:textSize="20sp"></TextView>
                 <EditText
-                    android:id="@+id/excursionTitle"
-                    android:layout_width="200dp"
-                    android:layout_height="match_parent"
+                    android:id="@+id/editETitle"
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content"
                     android:hint="Excursion 1"></EditText>
 
             </LinearLayout>
@@ -49,12 +48,15 @@
                     android:layout_margin="2dp"
                     android:layout_width="200dp"
                     android:layout_height="match_parent"
-                    android:text="Date: "></TextView>
+                    android:text="Excursion Date: "></TextView>
                 <TextView
-                    android:id="@+id/excursionDate"
+                    android:id="@+id/editEDate"
                     android:layout_width="200dp"
                     android:layout_height="match_parent"
-                    android:inputType="none" />
+                    android:inputType="none"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:hint="mm/dd/yyyy" />
 
             </LinearLayout>
 

@@ -15,12 +15,14 @@ import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.fcolle1d308.R;
 import com.example.fcolle1d308.database.Repository;
@@ -45,8 +47,10 @@ public class ExcursionDetails extends AppCompatActivity {
     EditText editNote;
     TextView editEDate;
     Repository repository;
-    DatePickerDialog.OnDateSetListener excursionDate;
-    final Calendar myCalendarStart = Calendar.getInstance();
+
+    Excursion currentExcursion;
+    DatePickerDialog.OnDateSetListener excursionListener;
+    final Calendar eDate = Calendar.getInstance();
 
 
 
@@ -55,15 +59,19 @@ public class ExcursionDetails extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_excursion_details);
-        editETitle = findViewById(R.id.excursionTitle);
-        repository = new Repository(getApplication());
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
         excursionTitle = getIntent().getStringExtra("title");
+        vacationID = getIntent().getIntExtra("vacaID", -1);
+        editETitle=findViewById(R.id.editETitle);
+        editEDate=findViewById(R.id.editEDate);
+        editEDate.setClickable(true);
         editETitle.setText(excursionTitle);
         excursionID = getIntent().getIntExtra("excursionID", -1);
-        vacationID = getIntent().getIntExtra("vacaID", -1);
-        editEDate = findViewById(R.id.excursionDate);
-        String myFormat = "MM/dd/yyyy";
-        SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
+        repository = new Repository(getApplication());
 
         ArrayList<Vacation> vacationArrayList = new ArrayList<>();
         vacationArrayList.addAll(repository.getAllVacations());
@@ -75,37 +83,22 @@ public class ExcursionDetails extends AppCompatActivity {
         Spinner spinner = findViewById(R.id.spinner);
         spinner.setAdapter(vacationIDAdapter);
 
-        excursionDate = new DatePickerDialog.OnDateSetListener() {
-            @Override
-            public void onDateSet(DatePicker view, int yr, int mon, int day) {
-                myCalendarStart.set(Calendar.YEAR, yr);
-                myCalendarStart.set(Calendar.MONTH, mon);
-                myCalendarStart.set(Calendar.DAY_OF_MONTH, day);
-
-                updateLabelStart();
-            }
-        };
-
-        editEDate.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Date date;
-                String info = editEDate.getText().toString();
-                try {
-                    myCalendarStart.setTime(Objects.requireNonNull(sdf.parse(info)));
-                } catch (ParseException parseException) {
-                    parseException.printStackTrace();
-                }
-                new DatePickerDialog(ExcursionDetails.this, excursionDate, myCalendarStart
-                        .get(Calendar.YEAR), myCalendarStart.get(Calendar.MONTH),
-                        myCalendarStart.get(Calendar.DAY_OF_MONTH)).show();
-            }
-        });
-    }
-    private void updateLabelStart() {
         String myFormat = "MM/dd/yyyy";
         SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
-        editEDate.setText(sdf.format(myCalendarStart.getTime()));
+
+        excursionListener = (view, yr, mon, day) -> {
+            eDate.set(Calendar.YEAR, yr);
+            eDate.set(Calendar.MONTH, mon);
+            eDate.set(Calendar.DAY_OF_MONTH, day);
+            editEDate.setText(sdf.format(eDate.getTime()));
+        };
+
+        editEDate.setOnClickListener(view -> {
+                new DatePickerDialog(ExcursionDetails.this, excursionListener, eDate.get(Calendar.YEAR), eDate.get(Calendar.MONTH), eDate.get(Calendar.DAY_OF_MONTH)).show();
+        });
+    }
+    private boolean eDateHasDate() {
+        return editEDate.getText() != null && !editEDate.getText().toString().isEmpty();
     }
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_excursion_details, menu);
@@ -118,19 +111,31 @@ public class ExcursionDetails extends AppCompatActivity {
         }
         if(item.getItemId()==R.id.excursionSave) {
             Excursion excursion;
+
             if (excursionID == -1) {
-                if (repository.getAllExcursions().isEmpty())
-                    excursionID = 1;
-                else
-                    excursionID = repository.getAllExcursions().get(repository.getAllExcursions().size() - 1).getExcursionID() + 1;
-                excursion = new Excursion(excursionID, editETitle.getText().toString(), vacationID);
+                excursion = new Excursion(editETitle.getText().toString(), vacationID);
                 repository.insert(excursion);
             } else {
-                excursion = new Excursion(excursionID, editETitle.getText().toString(), vacationID);
+                excursion = new Excursion(editETitle.getText().toString(), vacationID);
+                excursion.setExcursionID(excursionID);
                 repository.update(excursion);
             }
             return true;
         }
+
+        if(item.getItemId()==R.id.edelete) {
+            for (Excursion ex : repository.getAllExcursions()){
+                if(ex.getExcursionID()==excursionID)
+                    currentExcursion=ex;
+            }
+            if(currentExcursion != null) {
+                repository.delete(currentExcursion);
+                Toast.makeText(ExcursionDetails.this, currentExcursion.getExcursionTitle() + " was deleted", Toast.LENGTH_LONG).show();
+            }
+            return true;
+        }
+
+
         if(item.getItemId()==R.id.share) {
             Intent sendIntent = new Intent();
             sendIntent.setAction(Intent.ACTION_SEND);

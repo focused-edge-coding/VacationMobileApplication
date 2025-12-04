@@ -13,8 +13,7 @@ public class Excursion {
 
     private int vacationID;
 
-    public Excursion(int excursionID, String excursionTitle, int vacationID) {
-        this.excursionID = excursionID;
+    public Excursion(String excursionTitle, int vacationID) {
         this.excursionTitle = excursionTitle;
         this.vacationID = vacationID;
     }
