@@ -123,11 +123,11 @@ public class ExcursionDetails extends AppCompatActivity {
         return true;
     }
     public boolean onOptionsItemSelected(MenuItem item) {
-        if(item.getItemId()==android.R.id.home) {
+        if (item.getItemId() == android.R.id.home) {
             this.finish();
             return true;
         }
-        if(item.getItemId()==R.id.excursionSave) {
+        if (item.getItemId() == R.id.excursionSave) {
             Spinner spinner = findViewById(R.id.spinner);
             int selectedPosition = spinner.getSelectedItemPosition();
             int selectedVacationID = vacationIDList.get(selectedPosition);
@@ -145,16 +145,16 @@ public class ExcursionDetails extends AppCompatActivity {
                 Date vStartDate = sdf.parse(vStartStr);
                 Date vEndDate = sdf.parse(vEndStr);
 
-                if (excursionDate == null || vStartDate == null || vEndDate == null){
+                if (excursionDate == null || vStartDate == null || vEndDate == null) {
                     Toast.makeText(this, "Invalid dates.", Toast.LENGTH_LONG).show();
                     return true;
                 }
-                if (excursionDate.before(vStartDate) || excursionDate.after(vEndDate)){
+                if (excursionDate.before(vStartDate) || excursionDate.after(vEndDate)) {
                     Toast.makeText(this, "Excursion date must be within the vacation dates.", Toast.LENGTH_LONG).show();
                     return true;
                 }
             } catch (ParseException e) {
-                Toast.makeText(this,"Invalid dates", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "Invalid dates", Toast.LENGTH_LONG).show();
                 return true;
             }
 
@@ -171,21 +171,42 @@ public class ExcursionDetails extends AppCompatActivity {
             return true;
         }
 
-        if(item.getItemId()==R.id.edelete) {
-            for (Excursion ex : repository.getAllExcursions()){
-                if(ex.getExcursionID()==excursionID)
-                    currentExcursion=ex;
+        if (item.getItemId() == R.id.edelete) {
+            for (Excursion ex : repository.getAllExcursions()) {
+                if (ex.getExcursionID() == excursionID)
+                    currentExcursion = ex;
             }
-            if(currentExcursion != null) {
+            if (currentExcursion != null) {
                 repository.delete(currentExcursion);
                 Toast.makeText(ExcursionDetails.this, currentExcursion.getExcursionTitle() + " was deleted", Toast.LENGTH_LONG).show();
             }
             return true;
         }
 
+        if (item.getItemId() == R.id.notify) {
+            String dateFromScreen = editEDate.getText().toString();
+            String myFormat = "MM/dd/yyyy";
+            SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
+            Date myDate = null;
+            try {
+                myDate = sdf.parse(dateFromScreen);
+            } catch (ParseException parseException) {
+                parseException.printStackTrace();
+            }
+            try {
+                Long trigger = myDate.getTime();
+                Intent intent = new Intent(ExcursionDetails.this, MyReceiver.class);
+                intent.putExtra("key", "Message: Excursion is today");
+                PendingIntent sender = PendingIntent.getBroadcast(ExcursionDetails.this, ++MainActivity.numAlert, intent, PendingIntent.FLAG_IMMUTABLE);
+                AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+                alarmManager.set(AlarmManager.RTC_WAKEUP, trigger, sender);
+            } catch (Exception e) {
 
+            }
+            return true;
+        }
 
-        return super.onOptionsItemSelected(item);
+            return super.onOptionsItemSelected(item);
 
+        }
     }
-}

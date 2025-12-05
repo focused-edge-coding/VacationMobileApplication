@@ -50,7 +50,7 @@ private VacationAdapter vacationAdapter;
     public boolean onOptionsItemSelected(MenuItem item) {
         if(item.getItemId()==R.id.mysample1){
             Intent intent = new Intent(VacationList.this, VacationDetails.class);
-
+            intent.putExtra("vacaID", -1);
             startActivity(intent);
             return true;
         }
