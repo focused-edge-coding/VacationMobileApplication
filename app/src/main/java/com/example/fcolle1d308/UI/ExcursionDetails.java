@@ -46,7 +46,6 @@ public class ExcursionDetails extends AppCompatActivity {
     String vStartStr;
     String vEndStr;
     EditText editETitle;
-    EditText editNote;
     TextView editEDate;
     Repository repository;
 
@@ -183,6 +182,9 @@ public class ExcursionDetails extends AppCompatActivity {
             }
             return true;
         }
+
+
+
         return super.onOptionsItemSelected(item);
 
     }
