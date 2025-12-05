@@ -75,7 +75,7 @@ public class VacationDetails extends AppCompatActivity {
         editVEndDate.setClickable(true);
         editVTitle.setText(vacationTitle);
         editVLodging.setText(vacationLodging);
-        vacationID = getIntent().getIntExtra("id", -1);
+        vacationID = getIntent().getIntExtra("vacaID", -1);
         RecyclerView recyclerView=findViewById(R.id.excursionRecyclerView);
         repository = new Repository(getApplication());
         final ExcursionAdapter excursionAdapter = new ExcursionAdapter(this);
@@ -88,13 +88,12 @@ public class VacationDetails extends AppCompatActivity {
         excursionAdapter.setExcursions(filteredExcursions);
 
         FloatingActionButton fab = findViewById(R.id.floatingActionButton2);
-        fab.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
+        fab.setOnClickListener(view -> {
                 Intent intent = new Intent(VacationDetails.this, ExcursionDetails.class);
                 intent.putExtra("vacaID", vacationID);
+                intent.putExtra("startDate", editVStartDate.getText().toString());
+                intent.putExtra("endDate", editVEndDate.getText().toString());
                 startActivity(intent);
-            }
         });
 
         String dateFormat = "MM/dd/yyyy";

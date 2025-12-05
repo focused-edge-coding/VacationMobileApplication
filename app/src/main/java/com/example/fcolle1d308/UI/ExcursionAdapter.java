@@ -1,5 +1,6 @@
 package com.example.fcolle1d308.UI;
 
+import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
 import android.text.Layout;
@@ -12,12 +13,24 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.fcolle1d308.R;
+import com.example.fcolle1d308.database.Repository;
 import com.example.fcolle1d308.entities.Excursion;
+import com.example.fcolle1d308.entities.Vacation;
 
 import java.util.List;
 
 public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.ExcursionViewHolder> {
+    private List<Excursion> eExcursions;
+    private final Context eContext;
+    private final LayoutInflater eInflater;
+    private final Repository repository;
 
+    public ExcursionAdapter(Context eContext){
+        eInflater= LayoutInflater.from(eContext);
+        this.eContext=eContext;
+        Application app = (Application) eContext.getApplicationContext();
+        repository = new Repository(app);
+    }
     public class ExcursionViewHolder extends RecyclerView.ViewHolder {
 
         private final TextView excursionItemView;
@@ -30,21 +43,28 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
                     int position = getBindingAdapterPosition();
                     if(position == RecyclerView.NO_POSITION) return;
                     final Excursion current = eExcursions.get(position);
+
+                    Vacation associatedVacation = null;
+                    for (Vacation v : repository.getAllVacations()){
+                        if (v.getVacationID() == current.getVacationID()){
+                            associatedVacation = v;
+                            break;
+                        }
+                    }
+
                     Intent intent = new Intent(eContext, ExcursionDetails.class);
-                    intent.putExtra("id", current.getExcursionID());
+                    intent.putExtra("excursionID", current.getExcursionID());
                     intent.putExtra("title", current.getExcursionTitle());
-                    intent.putExtra("vacationID", current.getVacationID());
+                    intent.putExtra("vacaID", current.getVacationID());
+
+                    if (associatedVacation != null) {
+                        intent.putExtra("startDate", associatedVacation.getStartDate());
+                        intent.putExtra("endDate", associatedVacation.getEndDate());
+                    }
+                    intent.putExtra("excursionDate", current.getExcursionDate());
                     eContext.startActivity(intent);
             });
         }
-    }
-    private List<Excursion> eExcursions;
-    private final Context eContext;
-    private final LayoutInflater eInflater;
-
-    public ExcursionAdapter(Context eContext){
-        eInflater= LayoutInflater.from(eContext);
-        this.eContext=eContext;
     }
     @NonNull
     @Override
@@ -58,13 +78,13 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
         if(eExcursions!=null){
             Excursion current=eExcursions.get(position);
             String excursionTitle= current.getExcursionTitle();
-            int vacationID= current.getVacationID();
+            String excursionDate= current.getExcursionDate();
             holder.excursionItemView.setText(excursionTitle);
-            holder.excursionItemView2.setText(Integer.toString(vacationID));
+            holder.excursionItemView2.setText(excursionDate);
         }
         else{
             holder.excursionItemView.setText("No excursion name");
-            holder.excursionItemView2.setText("No vacation ID");
+            holder.excursionItemView2.setText("No excursion date");
         }
     }
 

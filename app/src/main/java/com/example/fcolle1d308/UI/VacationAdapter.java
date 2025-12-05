@@ -28,7 +28,7 @@ public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.Vacati
                     if(position == RecyclerView.NO_POSITION) return;
                     final Vacation current = mVacations.get(position);
                     Intent intent = new Intent(context, VacationDetails.class);
-                    intent.putExtra("id", current.getVacationID());
+                    intent.putExtra("vacaID", current.getVacationID());
                     intent.putExtra("title", current.getVacationTitle());
                     intent.putExtra("Lodging", current.getVacationLodging());
                     intent.putExtra("startDate", current.getStartDate());
