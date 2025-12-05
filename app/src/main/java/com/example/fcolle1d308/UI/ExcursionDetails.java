@@ -162,10 +162,12 @@ public class ExcursionDetails extends AppCompatActivity {
             if (excursionID == -1) {
                 excursion = new Excursion(title, selectedVacationID, dateString);
                 repository.insert(excursion);
+                Toast.makeText(ExcursionDetails.this, currentExcursion.getExcursionTitle() + " was saved", Toast.LENGTH_LONG).show();
             } else {
                 excursion = new Excursion(title, selectedVacationID, dateString);
                 excursion.setExcursionID(excursionID);
                 repository.update(excursion);
+                Toast.makeText(ExcursionDetails.this, currentExcursion.getExcursionTitle() + " was updated", Toast.LENGTH_LONG).show();
             }
             return true;
         }
@@ -178,40 +180,6 @@ public class ExcursionDetails extends AppCompatActivity {
             if(currentExcursion != null) {
                 repository.delete(currentExcursion);
                 Toast.makeText(ExcursionDetails.this, currentExcursion.getExcursionTitle() + " was deleted", Toast.LENGTH_LONG).show();
-            }
-            return true;
-        }
-
-
-        if(item.getItemId()==R.id.share) {
-            Intent sendIntent = new Intent();
-            sendIntent.setAction(Intent.ACTION_SEND);
-            sendIntent.putExtra(Intent.EXTRA_TEXT, editNote.getText().toString());
-            sendIntent.putExtra(Intent.EXTRA_TITLE, "Message Title");
-            sendIntent.setType("text/plain");
-            Intent shareIntent=Intent.createChooser(sendIntent, null);
-            startActivity(shareIntent);
-            return true;
-        }
-        if(item.getItemId()== R.id.notify) {
-            String dateFromScreen = editEDate.getText().toString();
-            String myFormat = "MM/dd/yyyy";
-            SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
-            Date myDate = null;
-            try {
-                myDate = sdf.parse(dateFromScreen);
-            } catch (ParseException parseException) {
-                parseException.printStackTrace();
-            }
-            try {
-                Long trigger = myDate.getTime();
-                Intent intent = new Intent(ExcursionDetails.this, MyReceiver.class);
-                intent.putExtra("key", "Message: excursion details");
-                PendingIntent sender = PendingIntent.getBroadcast(ExcursionDetails.this, ++MainActivity.numAlert, intent, PendingIntent.FLAG_IMMUTABLE);
-                AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
-                alarmManager.set(AlarmManager.RTC_WAKEUP, trigger, sender);
-            } catch (Exception e) {
-
             }
             return true;
         }

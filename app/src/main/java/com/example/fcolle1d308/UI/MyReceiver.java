@@ -18,12 +18,17 @@ public class MyReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        Toast.makeText(context, intent.getStringExtra("key"), Toast.LENGTH_LONG).show();
+        String msg = intent.getStringExtra("key");
+        String title = intent.getStringExtra("title");
+        if (title == null){
+            title = "Vacation Alert";
+        }
+
+        Toast.makeText(context, msg, Toast.LENGTH_LONG).show();
+
         createNotificationChannel(context, channel_id);
-        Notification n = new NotificationCompat.Builder(context, channel_id)
-                .setSmallIcon(R.drawable.ic_launcher_foreground)
-                .setContentText(intent.getStringExtra("key"))
-                .setContentTitle("NotificationTest").build();
+        Notification n = new NotificationCompat.Builder(context, channel_id).setSmallIcon(R.drawable.ic_launcher_foreground).setContentText(msg).setContentTitle(title).setAutoCancel(true).build();
+
         NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         notificationManager.notify(notificationID++, n);
     }
@@ -31,8 +36,8 @@ public class MyReceiver extends BroadcastReceiver {
     public void createNotificationChannel(Context context, String CHANNEL_ID) {
         CharSequence name = "projectChannel";
         String description = "D308projectChannel";
-        int importantce = NotificationManager.IMPORTANCE_DEFAULT;
-        NotificationChannel channel = new NotificationChannel(CHANNEL_ID, name, importantce);
+        int importance = NotificationManager.IMPORTANCE_DEFAULT;
+        NotificationChannel channel = new NotificationChannel(CHANNEL_ID, name, importance);
         channel.setDescription(description);
         NotificationManager notificationManager = context.getSystemService(NotificationManager.class);
         notificationManager.createNotificationChannel(channel);
